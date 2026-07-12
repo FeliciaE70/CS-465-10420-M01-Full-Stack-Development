@@ -1,15 +1,27 @@
-const express = require("express");
-const path = require("path");
+const express = require('express');
+const path = require('path');
+const hbs = require('hbs');
 
 const app = express();
 const port = 3000;
 
-app.use(express.static(path.join(__dirname, "public")));
+// Import routes
+const routes = require('./app_server/routes/index');
 
-app.get("/", (req, res) => {
-    res.sendFile(path.join(__dirname, "public", "index.html"));
-});
+// View engine setup
+app.set('views', path.join(__dirname, 'app_server', 'views'));
+app.set('view engine', 'hbs');
 
+// Register partials
+hbs.registerPartials(path.join(__dirname, 'app_server', 'views', 'partials'));
+
+// Static files
+app.use(express.static(path.join(__dirname, 'public')));
+
+// Routes
+app.use('/', routes);
+
+// Start server
 app.listen(port, () => {
     console.log(`Server running at http://localhost:${port}`);
 });
