@@ -1,90 +1,39 @@
-<!DOCTYPE html>
-<html>
-<head>
-	<meta charset="UTF-8">
-	<title>{{title}}</title>
-	<link rel="stylesheet" href="/css/style.css" type="text/css">
-</head>
+{{> header }}
 
-<body>
-	<div id="background">
-		<div id="page">
+<div class="container">
 
-			{{> header}}
+    <h1>{{title}}</h1>
 
-			<div id="contents">
-				<div id="main">
-					<h1>Travel</h1>
+    {{#each trips}}
 
-					<div class="box">
-						<div>
-							<div>
-								<h3>Popular Destinations</h3>
+    <div class="trip">
 
-								<ul class="items">
-									<li>
-										<img src="/images/sea-sound.jpg" alt="Beach">
-										<h4>
-											<a href="#">Beach Getaway</a>
-										</h4>
-										<p>
-											Enjoy a relaxing vacation with beautiful beaches,
-											clear water, and unforgettable experiences.
-										</p>
-									</li>
+        <img src="/{{image}}" alt="{{name}}">
 
-									<li>
-										<img src="/images/dive-site.jpg" alt="Diving">
-										<h4>
-											<a href="#">Diving Adventures</a>
-										</h4>
-										<p>
-											Explore amazing underwater locations and discover
-											new adventures.
-										</p>
-									</li>
+        <h2>{{name}}</h2>
 
-									<li>
-										<img src="/images/rooms.png" alt="Rooms">
-										<h4>
-											<a href="#">Luxury Stays</a>
-										</h4>
-										<p>
-											Relax in comfortable accommodations while enjoying
-											your dream vacation.
-										</p>
-									</li>
-								</ul>
+        <p>{{description}}</p>
 
-							</div>
-						</div>
-					</div>
-				</div>
+        <p>
+            Length: {{length}}
+        </p>
 
-				<div id="sidebar">
-					<div class="section">
-						<a href="/rooms">
-							<img src="/images/rooms.png" alt="Rooms">
-						</a>
-					</div>
+        <p>
+            Starting Date: {{start}}
+        </p>
 
-					<div class="section">
-						<a href="/dives">
-							<img src="/images/dive-site.png" alt="Diving">
-						</a>
-					</div>
+        <p>
+            Resort: {{resort}}
+        </p>
 
-					<div class="section">
-						<a href="/meals">
-							<img src="/images/food.png" alt="Food">
-						</a>
-					</div>
-				</div>
-			</div>
+        <p>
+            Price: {{perPerson}}
+        </p>
 
-			{{> footer}}
+    </div>
 
-		</div>
-	</div>
-</body>
-</html>
+    {{/each}}
+
+</div>
+
+{{> footer }}
