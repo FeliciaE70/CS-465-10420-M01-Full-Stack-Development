@@ -1,16 +1,28 @@
-const fs = require('fs');
+const mongoose = require('mongoose');
 
-var trips = JSON.parse(
-    fs.readFileSync('./data/trips.json', 'utf8')
-);
+const Trip = mongoose.model('Trip');
 
 
 // Display travel page
 const travel = (req, res) => {
-    res.render('travel', {
-        title: 'Travlr Getaways',
-        trips: trips
-    });
+
+    Trip.find({})
+        .then((trips) => {
+
+            res.render('travel', {
+                title: 'Travlr Getaways',
+                trips: trips
+            });
+
+        })
+        .catch((err) => {
+
+            console.log(err);
+
+            res.status(500).send('Error loading trips');
+
+        });
+
 };
 
 
