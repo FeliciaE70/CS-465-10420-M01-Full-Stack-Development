@@ -10,6 +10,7 @@ const port = 3000;
 
 // Import routes
 const routes = require('./app_server/routes/index');
+const apiRoutes = require('./app_api/routes');
 
 // View engine setup
 app.set('views', path.join(__dirname, 'app_server', 'views'));
@@ -23,6 +24,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Routes
 app.use('/', routes);
+app.use('/api', apiRoutes);
 
 // Start server
 app.listen(port, () => {
